@@ -1,3 +1,4 @@
 title: Anton Kraev
 url: https://kraev.net
 theme: minima
+permalink: /blog/:title/
