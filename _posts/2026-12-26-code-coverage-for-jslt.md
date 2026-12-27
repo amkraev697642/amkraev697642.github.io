@@ -4,7 +4,7 @@ tags: [jslt]
 title: "Code coverage for JSLT"
 ---
 
-![A detective examines coverage with a magnifying glass, beside a dog that sleeps and one that watches](/assets/coverage-holmes.png)
+![A detective examines coverage with a magnifying glass, beside a dog that sleeps and one that watches](https://kraev.net/assets/coverage-holmes.png)
 
 > "Program testing can be used to show the presence of bugs, but never to show their absence!" (Dijkstra)
 
@@ -91,13 +91,13 @@ The library defines only the hook and the data. Anything with `declare` and `hit
 
 I measured the Java implementation on four specs and two helper modules, about a thousand lines, run over 445,403 real JSON documents (13.5 GB) on an Apple M5 with Java 21. With coverage on, evaluating the specs takes 1.21 times as long. Over the whole run that is about 6%, because reading and parsing the input dominate. Rendering the HTML pages afterwards takes 0.3 seconds.
 
-![Where the time goes, on four threads and on one: reading, parsing, running the specs, and coverage overhead](/assets/coverage-time-breakdown.png)
+![Where the time goes, on four threads and on one: reading, parsing, running the specs, and coverage overhead](https://kraev.net/assets/coverage-time-breakdown.png)
 
 ### Java and JavaScript, side by side
 
 For a comparison anyone can repeat, I ran one small mapping (the order transform above, with a list of order lines added) over 10,000 generated orders, 4.1 MB, on the same machine, with Java 25 and Node 26, both with default settings.
 
-![Evaluation time with coverage off and on, in Java and in JavaScript](/assets/coverage-java-js.png)
+![Evaluation time with coverage off and on, in Java and in JavaScript](https://kraev.net/assets/coverage-java-js.png)
 
 | | Coverage off | Coverage on | Ratio |
 |---|---|---|---|

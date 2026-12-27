@@ -4,7 +4,7 @@ tags: [mmm]
 title: "Building mmm aka meta³: memory layer for Claude, and his frenemy Cursor — on top of oh-my-claude wiki, with Claude Code"
 ---
 
-![Mikhail Bulgakov is authoring a final version of Master and Margarita, undated photo from archives](/assets/mmm-bulgakov.jpeg)
+![Mikhail Bulgakov is authoring a final version of Master and Margarita, undated photo from archives](https://kraev.net/assets/mmm-bulgakov.jpeg)
 
 *Mikhail Bulgakov is authoring a final version of Master and Margarita, undated photo from archives*
 

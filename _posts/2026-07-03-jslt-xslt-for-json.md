@@ -4,7 +4,7 @@ tags: [jslt]
 title: "JSLT: XSLT for JSON"
 ---
 
-![](/assets/jslt-port.png)
+![](https://kraev.net/assets/jslt-port.png)
 
 JSON is a very important wire format for almost everything these days — including enterprise ETL tools. If you’ve worked with XML in enterprise systems, you know the transform pattern: source schema A, target schema B, and a declarative mapping layer in between. XSLT did that job for XML for decades — transform, filter, reshape, without hand-written traversal code. I never liked the syntax — XML verbosity makes it hard to read. It’s an important enterprise tool nevertheless. Staple in J2EE/SpringBoot world.
 
