@@ -1,5 +1,6 @@
 ---
 layout: post
+tags: [jslt]
 title: "Code coverage for JSLT"
 ---
 
