@@ -51,3 +51,15 @@ It took a few weeks to take shape as a *composable* idea in my head. Well-fittin
 Whole ordeal is about 1000 lines total — the shell script, Python helpers, three hooks, docs. The wiki underneath it, after the restructure: 57 pages, zero broken links, one secret-scan still deliberately blocked because it’s a real decision, not a false positive. Use it as code or as an idea to build your own, slightly different workflow. The future of work is now. How long it will last, we don’t know, but that has been known at least since *Mikhail Bulgakov* mentioned in his *Master and Margarita* opus — “Yes, man is mortal, but that would be only half the trouble. The worst of it is that he’s sometimes unexpectedly mortal — there’s the trick!”
 
 *mmm* v0.0.2 is up at [https://github.com/amkraev697642/mmm](https://github.com/amkraev697642/mmm) — MIT-licensed, no account, no server, nothing beyond tools most people already have. It doesn’t replace oh-my-claudecode’s wiki. It’s the layer that makes the same wiki portable across machines and legible across projects, which is the part I actually needed.
+
+## Now: December 2026
+
+Everything above was written for v0.0.2. *mmm* is at v0.5.0 today, and this is what changed:
+
+- **Domains.** A third tier between global and project: knowledge shared by every repo of one organization or topic, with its own git identity.
+- **Two computers.** `mmm push` and `mmm pull` sync the store through a git repo that holds only an encrypted archive, with a real 3-way merge.
+- **More agents.** Claude Code and Cursor, plus Copilot CLI, and a small MCP server for clients that cannot read the files directly.
+- **Unattended work.** `mmm next` picks a project's best open task and runs it in a separate worktree with no git credentials, leaving a diff and a report. `mmm weekly` reports on budget, tasks and goals.
+- **Guard rails.** `mmm verify` fails a test run that ran zero tests, and a hook stops the agent from writing to GitHub or GitLab.
+
+The "about 1000 lines" is now more than 3000, tests and docs not counted. So much for small.

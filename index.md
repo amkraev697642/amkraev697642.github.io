@@ -9,4 +9,6 @@ I maintain [jslt-js](https://github.com/amkraev697642/jslt-js), a JavaScript por
 
 Still passionate about software development after all these years.
 
+Feel free to drop your opinion to [hello@kraev.net](mailto:hello@kraev.net). And if your last name is Kraev, I can add email forwarding for you. For free. Security guarantees: TBD. So far: I will not read your mail, and I will not sell your address. Please do not send state secrets. The first 101 Kraevs will be served for free, ahahaa.
+
 [GitHub](https://github.com/amkraev697642) · [Medium](https://medium.com/@amkraev)
