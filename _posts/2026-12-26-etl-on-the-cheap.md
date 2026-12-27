@@ -121,6 +121,50 @@ let lines =
 No object construction. No DTO boilerplate. No traversal logic. Just a description of the output document.
 The language itself is intentionally small but complete. It includes object and array construction, if, let, for, user-defined functions, imports and extension functions, enough to build real ETL pipelines without becoming another general-purpose programming language pretending not to be one.
 
+## The same transform in jq and DataWeave
+
+In jq:
+
+```
+[.items[] | {sku, quantity: .qty, subtotal: (.qty * .price)}] as $lines
+| {
+    id: .orderId,
+    customer: {
+      name: "\(.customer.firstName) \(.customer.lastName)",
+      email: .customer.email
+    },
+    lines: $lines,
+    total: (([$lines[].subtotal] | add // 0) * 100 | round / 100),
+    currency
+  }
+```
+
+In DataWeave:
+
+```
+%dw 2.0
+output application/json
+
+var orderLines = payload.items map (item) -> {
+  sku: item.sku,
+  quantity: item.qty,
+  subtotal: item.qty * item.price
+}
+---
+{
+  id: payload.orderId,
+  customer: {
+    name: payload.customer.firstName ++ " " ++ payload.customer.lastName,
+    email: payload.customer.email
+  },
+  lines: orderLines,
+  total: sum(orderLines.subtotal),
+  currency: payload.currency
+}
+```
+
+For a job of this size the three are close relatives. jq is the tersest and reads like a pipeline. DataWeave reads like a small functional program, and changing its `output` line is how you ask for another format. JSLT looks most like the document it produces.
+
 ## Why not jq?
 
 Someone always asks. jq is fantastic. I use it regularly. But jq primarily grew up as a query language. JSLT feels like it grew up as a transformation language.
