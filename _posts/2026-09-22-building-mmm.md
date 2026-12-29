@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: [mmm]
+tags: [claudecode, claude, ai, productivity]
 title: "Building mmm aka meta³: memory layer for Claude, and his frenemy Cursor — on top of oh-my-claude wiki, with Claude Code"
 ---
 

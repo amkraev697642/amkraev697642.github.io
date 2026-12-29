@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: [jslt]
+tags: [javascript, java, claudecode, ai]
 title: "Porting the JSLT Java Runtime to JavaScript with Claude Code"
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: [jslt]
+tags: [testing, java, json, javascript]
 title: "Code coverage for JSLT"
 ---
 

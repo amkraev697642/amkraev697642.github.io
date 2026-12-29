@@ -1,7 +1,7 @@
 ---
 layout: post
-tags: [jslt]
-title: "ETL on the cheap: JSLT, jq and DataWeave"
+tags: [json, etl, java, javascript]
+title: "ETL on the cheap: JSLT, jq, DataWeave, JSONata and JOLT"
 ---
 
 JSON won the wire format war. Enterprise integration is still alive and well, it's just that XML and XSLT slowly but surely became irrelevant.
@@ -96,7 +96,7 @@ Our internal system expects something different:
 
 The JSLT transform is surprisingly compact:
 
-```
+```jsonnet
 let lines =
   [for (.items)
     {
@@ -121,11 +121,11 @@ let lines =
 No object construction. No DTO boilerplate. No traversal logic. Just a description of the output document.
 The language itself is intentionally small but complete. It includes object and array construction, if, let, for, user-defined functions, imports and extension functions, enough to build real ETL pipelines without becoming another general-purpose programming language pretending not to be one.
 
-## The same transform in jq and DataWeave
+## The same transform in jq, DataWeave, JSONata and JOLT
 
 In jq:
 
-```
+```js
 [.items[] | {sku, quantity: .qty, subtotal: (.qty * .price)}] as $lines
 | {
     id: .orderId,
@@ -137,11 +137,12 @@ In jq:
     total: (([$lines[].subtotal] | add // 0) * 100 | round / 100),
     currency
   }
+
 ```
 
 In DataWeave:
 
-```
+```scala
 %dw 2.0
 output application/json
 
@@ -161,9 +162,61 @@ var orderLines = payload.items map (item) -> {
   total: sum(orderLines.subtotal),
   currency: payload.currency
 }
+
 ```
 
-For a job of this size the three are close relatives. jq is the tersest and reads like a pipeline. DataWeave reads like a small functional program, and changing its `output` line is how you ask for another format. JSLT looks most like the document it produces.
+In JSONata:
+
+```js
+{
+  "id": orderId,
+  "customer": {
+    "name": customer.firstName & " " & customer.lastName,
+    "email": customer.email
+  },
+  "lines": [items.{"sku": sku, "quantity": qty, "subtotal": qty * price}],
+  "total": $round($sum(items.(qty * price)), 2),
+  "currency": currency
+}
+```
+
+In JOLT, where the transform is itself a JSON spec:
+
+```json
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "orderId": "id",
+      "customer": {
+        "firstName": "customer.first",
+        "lastName": "customer.last",
+        "email": "customer.email"
+      },
+      "items": {
+        "*": {
+          "sku": "lines[&1].sku",
+          "qty": "lines[&1].quantity",
+          "price": "lines[&1].price"
+        }
+      },
+      "currency": "currency"
+    }
+  },
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": { "customer": { "name": "=concat(@(1,first),' ',@(1,last))" } }
+  },
+  {
+    "operation": "remove",
+    "spec": { "customer": { "first": "", "last": "" } }
+  }
+]
+```
+
+The JOLT spec stops short of the target: its lines carry `price` instead of `subtotal`, and there is no `total`. JOLT's built-in functions can add, subtract and divide, but not multiply, so that part takes a custom function in Java.
+
+For a job of this size jq, DataWeave, JSONata and JSLT are close relatives. jq is the tersest and reads like a pipeline. DataWeave reads like a small functional program, and changing its `output` line is how you ask for another format. JSONata is an expression language built around paths, at home in JavaScript. JSLT looks most like the document it produces. JOLT is the odd one out: good at moving fields around, much less at computing them.
 
 ## Why not jq?
 

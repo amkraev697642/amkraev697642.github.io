@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: [jslt]
+tags: [json, javascript, java, opensource]
 title: "JSLT: XSLT for JSON"
 ---
 
