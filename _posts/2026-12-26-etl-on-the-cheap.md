@@ -1,6 +1,7 @@
 ---
 layout: post
 tags: [json, etl, java, javascript]
+topic: jslt
 title: "ETL on the cheap: JSLT, jq, DataWeave, JSONata and JOLT"
 ---
 

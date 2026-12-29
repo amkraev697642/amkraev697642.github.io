@@ -4,6 +4,7 @@ title: mmm
 permalink: /blog/tags/mmm/
 ---
 
-{% for post in site.tags.mmm %}
+{% assign posts = site.posts | where: "topic", "mmm" %}
+{% for post in posts %}
 - [{{ post.title }}]({{ post.url }}), {{ post.date | date: "%b %-d, %Y" }}
 {% endfor %}
