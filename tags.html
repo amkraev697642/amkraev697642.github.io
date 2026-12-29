@@ -1,0 +1,14 @@
+---
+layout: default
+title: Tags
+permalink: /blog/tags/
+---
+{% assign tags = site.tags | sort %}
+{% for tag in tags %}
+<section class="tag-section" id="{{ tag[0] }}">
+  <h2>{{ tag[0] }}</h2>
+  <ul>
+  {% for post in tag[1] %}<li><a href="{{ post.url }}">{{ post.title }}</a>, {{ post.date | date: "%b %-d, %Y" }}</li>
+  {% endfor %}</ul>
+</section>
+{% endfor %}

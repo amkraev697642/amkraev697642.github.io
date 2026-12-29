@@ -1,0 +1,17 @@
+<nav class="tag-list" aria-label="Tags">
+  {%- capture list -%}JSLT,mmm{% for tag in site.tags %},{{ tag[0] }}{% endfor %}{%- endcapture -%}
+  {%- assign names = list | split: "," | sort_natural -%}
+  {%- for name in names %}
+  {%- if name == "JSLT" or name == "mmm" %}
+  <a href="/blog/tags/{{ name | downcase }}/">{{ name }}</a>
+  {%- else %}
+  <a href="/blog/tags/#{{ name }}">{{ name }}</a>
+  {%- endif %}
+  {%- endfor %}
+</nav>
+<script>
+  const mark = () => document.querySelectorAll('.tag-list a').forEach(a =>
+    a.href === location.href ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  addEventListener('hashchange', mark);
+  mark();
+</script>
