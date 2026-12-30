@@ -8,20 +8,23 @@ Clean code is still a useful and respectable goal, however strong AI gets. Every
 
 ## Not tilting at windmills
 
-Some examples from one week of vibe-coding on an app and its SDK:
+Some examples from one week of adding features to my video monitoring app, while moving common patterns and widgets "up" into a recently created SDK that the app now depends on. All of it assisted by AI (Claude Code).
 
-- Two list screens in the app were near-identical, while the SDK already had a paged grid. Copies hide the part that exists. Moving both screens onto it removed about three lines for every line it added.
-- A button was hard to read on a details page. The fix was one line, and it reached all three kinds of details page at once.
-- I asked for one more tab, and the agent began reading how the existing screen worked so the new one would work "the same way", that is, as a copy. I stopped it and asked for a shared base.
+A lot of times, the expected happens:
+
+- A button was hard to read on a details page. The fix by Claude was one line in the SDK in a generic details view class, and it reached all three app detail pages at once.
 - Renaming every type in the SDK was safe because the tests held behaviour still. Clean code and tests pay for each other.
-- My memory tool, [mmm](https://kraev.net/blog/building-mmm/), still keeps its package list in two places, the command line tool and the installer. It is on the task list only because two lists can disagree.
-- I had to ask for its unattended runner to use the same task picker as its weekly report. Two pickers would have ranked the same tasks differently.
 
-It isn't only my code. [GitClear's 2026 report](https://www.gitclear.com/the_ai_code_quality_maintainability_gap), covering 623 million changes, finds duplicated blocks up 81% from 2023 to 2026 so far, and the share of moved (that is, refactored) lines down from 21% in 2022 to 3.8%. This is a correlation with the spread of AI, and it does not prove the cause.
+Other times, unexpected things unfold:
+
+- Two list screens in the app were near-identical lists with search, while the SDK already had a paged grid, created earlier for reuse by copying one of the two. The app was never ported to use it. This very same Claude had created it just a few days before, with the exact intention of reuse, and knew it.
+- I asked for one more tab, and Claude started reading how the existing screen worked so the new one would work "the same way", that is, as a copy. I stopped it and asked for a shared base.
+- My memory tool, [mmm](https://kraev.net/blog/building-mmm/), still keeps its package list in two places, the command line tool and the installer. It is on the task list only because two lists can disagree. 
+- I had to ask for its unattended runner to use the same task picker as its weekly report. Two pickers would have ranked the same tasks differently.
 
 ## After a big feature, groom
 
-Implemented or, god forbid, vibe-coded a big feature? See what happened to your code metrics. Then spend at least the same time grooming and untangling the code before layering on more features.
+You implemented or, god forbid, vibe-coded a big feature? See what happened to your code metrics. Then spend at least the same time grooming and untangling the code before layering on more features.
 
 ## Rules I give my agents
 
@@ -35,7 +38,7 @@ Implemented or, god forbid, vibe-coded a big feature? See what happened to your 
 - Report lines added and removed for each feature. Deleting code is the goal.
 - Review your own work for over-engineering before calling it done.
 
-## Shape it like an SDK, even if you never sell it
+## Shape it like an SDK, even if you never ship it to a customer
 
 What you get:
 
@@ -57,7 +60,7 @@ What it costs:
 - Longer names to avoid collisions.
 - Extra product polish, such as a changelog and examples, that pays off only with outside users.
 
-I even think we should restructure the SDK monthly to keep the code in shape. It is forced grooming: asking what the boundary requires already shapes the code, and eventually the SDK form crystallizes. Crazy talk, I know.
+I even think I should restructure the app and move code into the SDK monthly to keep the code in shape. It is forced grooming: asking what the boundary requires already shapes the code, and eventually the SDK form crystallizes. Crazy talk, I know.
 
 ## Extract at the first sign of reuse
 
@@ -70,11 +73,11 @@ Move a thing to a base as soon as it is about to be used again, before the secon
 
 The risk is that with one real case and one planned, I can guess the shared shape wrong and need to reshape it. Reshaping early is cheap: a form I moved between packages right after building it cost little, with one app using it and the old widget left as a thin wrapper. Once released, the same move can break other people's code.
 
-AI doesn't do this unprompted yet. It follows a clean structure well, but I still had to say "reuse".
+AI doesn't do this unprompted yet. How I try to make it is a story of its own: [Asking for clean code is not enough](/blog/clean-code-is-a-goal/).
 
 ## Bloc
 
-Bloc, the Flutter state management library, is verbose and forces cut-and-paste anti-patterns. I've hated it since I saw it in the project's initial commit, and wanted it gone for a long time.
+Bloc, the Flutter state management library, requires pretty verbose state handling code, with one feature per folder, and enables cut-and-paste anti-patterns, which agents are happy to repeat.
 
 My problem with the design:
 
@@ -110,15 +113,9 @@ In fairness, a "why" comment carries what no name can, people using an SDK see i
 
 ## What I can't claim yet
 
-- Moving code does not create reuse. One component was used in three places before the move and in the same three after. Another did gain reuse, going from two tabs to four.
+- Just moving code does not create reuse. One component was used in three places before the move and in the same three after. Another did gain reuse, going from two tabs to four.
 - Reuse beyond one app stays a promise until a second consumer exists.
 - Part of the gain comes from any careful rewrite, not from the SDK boundary.
 - The app shrank while gaining features, but total lines grew. Features were added in the same period, so the cost of the structure alone is not known.
 - All of this is safe only with tests that hold behaviour unchanged.
 - I have not yet measured the comments claim, by giving an agent the same tasks with comments kept, removed and deliberately stale.
-
-## Sources
-
-- GitClear, [The Maintainability Gap: AI Code Quality in 2026](https://www.gitclear.com/the_ai_code_quality_maintainability_gap)
-- ivector, [a summary of the GitClear report](https://www.ivector.co/blog/gitclear-2026-ai-code-maintainability-debt)
-- DevClass, [on GitClear's 2025 report](https://www.devclass.com/ai-ml/2025/02/20/ai-is-eroding-code-quality-states-new-in-depth-report/1626250)
